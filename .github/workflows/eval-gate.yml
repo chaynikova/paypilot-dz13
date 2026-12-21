@@ -72,7 +72,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: eval-report
-          path: reports
+          path: ci-report
 
       - name: Run CI triage review
         env:
@@ -84,7 +84,7 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          REPORT=$(ls -1 reports/run-*.json | head -n 1)
+          REPORT=$(ls -1 ci-report/run-*.json | sort | tail -n 1)
           python3 evals/agent/triage.py review \
             --report "$REPORT" \
             --run-id "${{ github.run_id }}" \
