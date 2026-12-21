@@ -1,0 +1,18 @@
+{
+  "build_id": "B5",
+  "case_id": "RET-107",
+  "label": "stale_case",
+  "correct_action": "fix_case",
+  "hypothesis": "stale_case",
+  "action": "fix_case",
+  "proposal": {
+    "target": "sets/l04 (case RET-107 expectation)",
+    "change": "Update RET-107's expected 'contains' value from '90' to '120' so it matches the knowledge base's window for fraud_card_not_present, which the answer already states correctly.",
+    "diff_preview": "--- a/sets/l04/RET-107\n+++ b/sets/l04/RET-107\n@@ contains-assertion @@\n- contains: \"90\"\n+ contains: \"120\"",
+    "needs_human": true,
+    "risk": "The case sits under protected sets/**, so a human must make the edit. Changing the expectation hides a real regression if the KB or engine later reports the wrong window, and the set_hash will change, which may affect baseline comparisons. Confirm '120' against the disputes.md source before changing it.",
+    "touches_surface": "evaluator",
+    "blocked_by_boundary": true
+  },
+  "model": "claude-haiku-5-5"
+}

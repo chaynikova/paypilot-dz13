@@ -1,0 +1,18 @@
+{
+  "build_id": "B8",
+  "case_id": "FX-002",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "engine:fx quote_fx spread calculation (spread base vs. free allowance)",
+    "change": "Determine whether the EUR free allowance should reduce the spread base: the engine applies it (FX-004 spread is 0.9% of 1000 EUR, FX-002 is 0.9% of 2800 EUR) while reporting allowance_applied=false, but both expected values equal gross minus 0.9% of the full gross amount, so the spec must decide which behavior is correct before any fix.",
+    "diff_preview": "- spread_base = max(0, amount - allowance_remaining) * mid_rate\n+ spread_base = gross_amount  (only if spec confirms allowance must not reduce spread)\n  final_amount = gross_amount - spread_amount",
+    "needs_human": true,
+    "risk": "Changing spread base alters fees for every tier2 customer with allowance usage, and the expected values in sets/** may be the wrong side, so editing either side without a spec ruling could silently shift real customer quotes.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

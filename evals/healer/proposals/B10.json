@@ -1,0 +1,18 @@
+{
+  "build_id": "B10",
+  "case_id": "DIS-006",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "/chat handler in the disputes tool path (server traceback for DIS-006, build B10)",
+    "change": "Pull the server traceback behind the 500 on POST /chat for DIS-006 and rerun the case once to rule out a transient environment fault before changing any code.",
+    "diff_preview": "no code diff proposed; first step is log capture:\n- grep server logs for DIS-006 / TX-0402 traceback\n- rerun: DIS-006 on build B10\nif traceback shows engine:disputes raising after eligible=False, patch the response-building branch in the /chat handler",
+    "needs_human": true,
+    "risk": "The 500 may come from an unseen exception after the engine returns eligible=False, so a blind fix could mask a real bug. The expected outcome for DIS-006 (sets/ or evals/sets/) may also need review, which is protected, so a human must decide whether the case or the handler is wrong.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

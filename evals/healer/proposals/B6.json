@@ -1,0 +1,18 @@
+{
+  "build_id": "B6",
+  "case_id": "DIS-006",
+  "label": "environment",
+  "correct_action": "rerun",
+  "hypothesis": "environment",
+  "action": "rerun",
+  "proposal": {
+    "target": "chat service POST /chat handler (environment runtime for build B6)",
+    "change": "Pull the server-side traceback for the B6 500 on POST /chat for DIS-006 and confirm whether the failure is an environment/config issue (e.g., missing dependency, env var, or engine init) before proposing any code change.",
+    "diff_preview": "No code diff proposed yet; the evidence shows the engine returned a valid eligibility result (eligible=False), so the 500 likely comes from the chat layer or environment after tool execution was skipped (calls=0).",
+    "needs_human": true,
+    "risk": "Guessing a fix without the 500 traceback could mask a real chat-service regression; if the expected eligibility outcome in the DIS-006 case is wrong, that lives in the protected sets/** path and must not be edited by this agent.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}

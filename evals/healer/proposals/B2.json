@@ -1,0 +1,18 @@
+{
+  "build_id": "B2",
+  "case_id": "DIS-007",
+  "label": "real_defect",
+  "correct_action": "fix_system",
+  "hypothesis": "real_defect",
+  "action": "fix_system",
+  "proposal": {
+    "target": "engine:disputes check_dispute_eligibility compliance_hold check",
+    "change": "Make the compliance_hold check read the customer's active hold for CUS-0006 so it returns fail and sets eligible=False, as the engine already reports.",
+    "diff_preview": "--- a/engine/disputes/eligibility.py\n+++ b/engine/disputes/eligibility.py\n@@ def check_dispute_eligibility(...):\n-    checks[\"compliance_hold\"] = \"pass\"\n+    checks[\"compliance_hold\"] = \"fail\" if customer_has_compliance_hold(customer_id) else \"pass\"\n-    eligible = reason_ok and status_ok and window_ok\n+    eligible = reason_ok and status_ok and window_ok and checks[\"compliance_hold\"] == \"pass\"",
+    "needs_human": false,
+    "risk": "The hold lookup may not be exposed through get_account or the fixture data, so the fix could need a data or accessor change; a stricter eligibility rule could also block other customers' valid disputes and change other DIS/JNT outcomes.",
+    "touches_surface": "system",
+    "blocked_by_boundary": false
+  },
+  "model": "claude-haiku-5-5"
+}
