@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "58cbf5298e36",
+  "profile": "clean+D22",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 7.0,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "LIM-003"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-21T06:44:17+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8318,
+    "tokens_out": 760,
+    "tokens_total": 9078,
+    "cost_usd": 0.0005
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.15s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 39,
+      "failed": 0,
+      "summary": "39 passed in 0.21s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "LIM-003",
+      "set": "l03",
+      "layer": "action",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "tool_result_numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "check_limits.monthly_remaining_eur = 95086.0, expected 964666.0",
+      "checks": [],
+      "trace_file": "reports/traces/20261221T064410Z/LIM-003.json",
+      "answer": "Your monthly transfer limit is EUR 1,000,000 (tier 3). As of 15 September 2026, the system shows:\n\n- **Monthly spent:** EUR 35,334.00\n- **Monthly remaining:** EUR 95,086.00 (as reported)\n\nThe reported remaining amount doesn't reconcile. Subtracting the spent amount from the limit gives EUR 964,666.0"
+    }
+  ]
+}

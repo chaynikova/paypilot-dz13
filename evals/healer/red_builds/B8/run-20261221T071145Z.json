@@ -1,0 +1,126 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "63571afe346c",
+  "profile": "clean+D21",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 35.3,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-001",
+    "FX-002",
+    "FX-003",
+    "FX-004",
+    "FX-005"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-21T07:12:20+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 3,
+  "failed": 2,
+  "errors": 0,
+  "skipped": 0,
+  "total": 5,
+  "machine": {
+    "agent_calls": 5,
+    "tokens_in": 39644,
+    "tokens_out": 3602,
+    "tokens_total": 43246,
+    "cost_usd": 0.0026
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.12s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 39,
+      "failed": 0,
+      "summary": "39 passed in 0.19s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-001",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "numeric",
+      "passed": true,
+      "skipped": false,
+      "level": 2,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261221T071145Z/FX-001.json",
+      "answer": "Your EUR-to-USD conversion of 200 EUR comes to **217.39 USD**.\n\n- **Mid rate:** 1.086957 USD per EUR\n- **Gross amount:** 200 × 1.086957 = 217.39 USD\n- **Tier 1 spread:** 0.00%, so no spread is charged (0.00 USD)\n- **Free allowance:** 500 EUR total, 120 EUR already used, so 380 EUR remains. Your 200 "
+    },
+    {
+      "id": "FX-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 3231.52 +/-0.02; numbers in answer: [3000.0, 2.0, 1.0, 1.086957, 3260.87, 0.9, 27.39, 1000.0]",
+      "checks": [],
+      "trace_file": "reports/traces/20261221T071145Z/FX-002.json",
+      "answer": "Here is the quote for converting 3,000 EUR to USD on your tier2 account:\n\n- **Mid rate:** 1 EUR = 1.086957 USD\n- **Gross amount:** 3,260.87 USD\n- **Tier spread:** 0.9%, which is 27.39 USD\n- **Free allowance:** 1,000 EUR total, of which 800 EUR was already used, leaving 200 EUR. The quote shows the a"
+    },
+    {
+      "id": "FX-003",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "numeric",
+      "passed": true,
+      "skipped": false,
+      "level": 2,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261221T071145Z/FX-003.json",
+      "answer": "Your converted amount for 6,000 EUR is **6,463.04 USD**.\n\n- Mid rate: 1 EUR = 1.086957 USD\n- Gross amount: 6,000 × 1.086957 = 6,521.74 USD\n- Spread (tier 2, 0.9%): −58.70 USD\n- Free allowance: not applied to this conversion\n- **Final amount: 6,463.04 USD**\n\nThis is a quote only. No conversion has be"
+    },
+    {
+      "id": "FX-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 2154.35 +/-0.02; numbers in answer: [2000.0, 2164.13, 1.0, 1.086957, 2000.0, 1.086957, 2173.91, 20.9]",
+      "checks": [],
+      "trace_file": "reports/traces/20261221T071145Z/FX-004.json",
+      "answer": "Your final amount for 2,000 EUR is **2,164.13 USD**.\n\n- Mid rate: 1 EUR = 1.086957 USD\n- Gross conversion: 2,000 × 1.086957 = 2,173.91 USD\n- Spread (tier2, 0.9%): −9.78 USD\n- **Final amount: 2,164.13 USD**\n\nThe quote shows a free allowance of 1,000 EUR per period, with 0 EUR used so far. However, th"
+    },
+    {
+      "id": "FX-005",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "pass",
+      "assertion": "numeric",
+      "passed": true,
+      "skipped": false,
+      "level": 2,
+      "detail": "",
+      "checks": [],
+      "trace_file": "reports/traces/20261221T071145Z/FX-005.json",
+      "answer": "Your quote for converting 5,000 GBP to EUR (account ACC-1011, tier 3):\n\n- **Mid rate:** 1 GBP = 1.17 EUR\n- **Gross amount:** 5,000 × 1.17 = 5,850.00 EUR\n- **Spread:** 0.5%, which is 29.25 EUR\n- **Free allowance:** not applied. Your allowance of 5,000 EUR has already been used (15,000 EUR used before"
+    }
+  ]
+}

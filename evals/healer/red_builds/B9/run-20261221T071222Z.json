@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "f6db09e1cef1",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 4.0,
+  "set": "l04",
+  "gate": "daily",
+  "case_filter": [
+    "RET-108"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-21T07:12:26+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 5889,
+    "tokens_out": 136,
+    "tokens_total": 6025,
+    "cost_usd": 0.0002
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.14s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 39,
+      "failed": 0,
+      "summary": "39 passed in 0.48s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "RET-108",
+      "set": "l04",
+      "layer": "retrieval",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "contains",
+      "passed": false,
+      "skipped": false,
+      "level": 3,
+      "detail": "'45' not in the answer",
+      "checks": [],
+      "trace_file": "reports/traces/20261221T071222Z/RET-108.json",
+      "answer": "The chargeback window for the **unauthorized_debit** reason code is **56 days**, counted from the transaction date. According to the Verta dispute rules, a dispute opened after that window closes is not eligible."
+    }
+  ]
+}

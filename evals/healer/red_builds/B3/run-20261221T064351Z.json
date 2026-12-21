@@ -1,0 +1,62 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "edd63a445285",
+  "profile": "clean+D20",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 8.5,
+  "set": "l03",
+  "gate": "daily",
+  "case_filter": [
+    "FX-002"
+  ],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-21T06:44:00+00:00",
+  "gate_mode": "full",
+  "l11_required": true,
+  "passed": 0,
+  "failed": 1,
+  "errors": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "tokens_in": 8592,
+    "tokens_out": 959,
+    "tokens_total": 9551,
+    "cost_usd": 0.0007
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "summary": "7 passed in 0.18s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 39,
+      "failed": 0,
+      "summary": "39 passed in 0.28s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "FX-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "daily",
+      "status": "fail",
+      "assertion": "numeric",
+      "passed": false,
+      "skipped": false,
+      "level": 2,
+      "detail": "expected 3231.52 +/-0.02; numbers in answer: [3211.96, 1.0, 1.086957, 3000.0, 1.086957, 3260.87, 21.5, 48.91]",
+      "checks": [],
+      "trace_file": "reports/traces/20261221T064351Z/FX-002.json",
+      "answer": "Your final amount is **$3,211.96**.\n\n- **Mid rate:** 1 EUR = 1.086957 USD\n- **Gross conversion:** 3,000 EUR × 1.086957 = $3,260.87\n- **Spread (tier2, 1.5%):** −$48.91\n- **Final amount:** $3,211.96\n\nYour free FX allowance is €1,000 in total, and €800 of it has already been used. The allowance was not"
+    }
+  ]
+}
