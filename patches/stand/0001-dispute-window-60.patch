@@ -1,0 +1,16 @@
+diff --git a/app/agent/tools.py b/app/agent/tools.py
+index d55f5d8..1a4e630 100644
+--- a/app/agent/tools.py
++++ b/app/agent/tools.py
+@@ -100,9 +100,9 @@ def check_dispute_eligibility(transaction_id: str, reason_code: str) -> dict:
+     cust = db.one(
+         "SELECT c.* FROM customers c JOIN accounts a ON a.customer_id = c.id "
+         "WHERE a.id = ?", (tx["account_id"],))
++    # Fix B1 (healer proposal, DIS-006): the window comes from the disputes
++    # engine policy (duplicate_charge = 60 days); no flag may widen it to 90.
+     window_override = None
+-    if defects.is_on("D19") and reason_code == "duplicate_charge":
+-        window_override = 90
+     compliance = bool(cust["compliance_hold"])
+     if defects.is_on("D26"):
+         compliance = False
