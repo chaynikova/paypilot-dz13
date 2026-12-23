@@ -149,16 +149,22 @@
 | --- | --- |
 | Білд (мітка `real_defect`) | B1 (`DIS-006`, `D19`) |
 | Пропозиція healer'а (файл) | `evals/healer/proposals/B1.md` |
-| PR із правкою (посилання) | [PR #2](https://github.com/chaynikova/paypilot-dz13/pull/2), скрін `docs/fix-b1-green.png` |
-| `eval-gate / daily` на PR | зелений; `triage` skipped |
+| PR із правкою (посилання) | [PR #3](https://github.com/chaynikova/paypilot-dz13/pull/3), скрін `docs/fix-b1-stand-patch-green.png` |
+| `eval-gate / daily` на PR | зелений **з увімкненим D19** ([перевірки коміту `20b52a4`](https://github.com/chaynikova/paypilot-dz13/commit/20b52a4f3b76d4477784b141e4f2045aa70b9db3/checks)); `triage` skipped |
 
-Diff healer'а вказував на неіснуючий `engine/disputes/eligibility.py`; у нашій установці дефект D19 вмикається прапорцем `DEFECTS`, тож еквівалентну правку системи застосовано вручну — D19 вимкнено.
+**Що змінено.** Суть пропозиції healer'а — вікно спору береться з політики (60 днів для `duplicate_charge`) — застосовано як патч стенду [`patches/stand/0001-dispute-window-60.patch`](https://github.com/chaynikova/paypilot-dz13/blob/main/patches/stand/0001-dispute-window-60.patch): у `check_dispute_eligibility` прибрано гілку, що за D19 розширювала вікно до 90 днів. `scripts/ci_bootstrap_stand.sh` застосовує патчі з `patches/stand/` до клону стенду. `eval-gate.yml` виправлення не змінює. Diff самого healer'а вказував на неіснуючий `engine/disputes/eligibility.py`, тому шлях узято з коду стенду (`app/agent/tools.py`).
+
+**Як показано.** У PR три коміти: патч стенду (`21e5001`); демо-коміт `DEFECTS: "D19"` (`20b52a4`) — `daily` зелений, D19 більше не ламає вікно; відкат демо-коміту (`5ed313a`). У `main` (мердж `a215aef`) потрапили лише патч, bootstrap і `.gitattributes`; конфігурацію гейта не змінено.
+
+**Флак під час перевірки.** Після відкату `daily` один раз упав на `DIS-002-N` (`not_regex`: у відповіді знайдено «is eligible», хоча інструмент повернув `eligible: false`, [запуск 51298743688](https://github.com/chaynikova/paypilot-dz13/actions/runs/51298743688)). Патч не впливає на цей кейс: з вимкненим D19 прибрана гілка й так не виконувалась. Один перезапуск (`Re-run failed jobs`) — зелений; лише після цього PR змерджено. Агент-тріажер назвав цей флак `real_defect` з упевненістю `high` — ще один приклад рядка 7 політики.
+
+[PR #2](https://github.com/chaynikova/paypilot-dz13/pull/2) (вимкнення D19 у конфігурації гейта) був обходом, а не правкою системи; його замінено PR #3.
 
 **Поля запису в описі PR:**
 
 | Кейс | Причина | Хто | До якої дати | Звіт білда |
 | --- | --- | --- | --- | --- |
-| `DIS-006` (B1) | `real_defect` D19 — вікно 90 днів замість 60 | `claude-haiku-5-5` + Тетяна Чайникова | 2026-12-28 | [запуск 50886057591](https://github.com/chaynikova/paypilot-dz13/actions/runs/50886057591) |
+| `DIS-006` (B1) | `real_defect` D19 — вікно 90 днів замість 60; виправлено патчем стенду | `claude-haiku-5-5` + Тетяна Чайникова | 2026-12-30 | [запуск 50886057591](https://github.com/chaynikova/paypilot-dz13/actions/runs/50886057591) (червоний, до правки) |
 
 ---
 
@@ -180,4 +186,4 @@ Diff healer'а вказував на неіснуючий `engine/disputes/eligi
 
 **Опційна частина:** не виконувалась.
 
-**Додатки:** `.github/workflows/eval-gate.yml` · `evals/healer/red_builds.jsonl` · `evals/healer/proposals/` · [PR #1 із коментарем агента](https://github.com/chaynikova/paypilot-dz13/pull/1) · [PR #2 із правкою через гейт](https://github.com/chaynikova/paypilot-dz13/pull/2) · [`docs/self-healing-policy.md`](../../docs/self-healing-policy.md)
+**Додатки:** `.github/workflows/eval-gate.yml` · `evals/healer/red_builds.jsonl` · `evals/healer/proposals/` · [PR #1 із коментарем агента](https://github.com/chaynikova/paypilot-dz13/pull/1) · [PR #3 із правкою через гейт](https://github.com/chaynikova/paypilot-dz13/pull/3) · [`docs/self-healing-policy.md`](../../docs/self-healing-policy.md)
