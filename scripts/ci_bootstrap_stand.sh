@@ -10,6 +10,20 @@ if [ ! -d "$STAND_PATH/.git" ]; then
   git clone --depth 1 "$STAND_REPO" "$STAND_PATH"
 fi
 
+# Патчі стенду (виправлення системи, напр. B1: вікно спору 60 днів).
+# Застосовуються до клону стенду; конфігурацію гейта (eval-gate.yml) не змінюють.
+if [ -d "patches/stand" ]; then
+  for p in patches/stand/*.patch; do
+    [ -e "$p" ] || continue
+    if git -C "$STAND_PATH" apply --reverse --check "$PWD/$p" 2>/dev/null; then
+      echo "stand patch already applied: $p"
+    else
+      git -C "$STAND_PATH" apply "$PWD/$p"
+      echo "stand patch applied: $p"
+    fi
+  done
+fi
+
 if [ ! -d "$L11_PATH" ]; then
   git clone --depth 1 "$L11_REPO" "$L11_PATH" || mkdir -p "$L11_PATH/tests/manual" "$L11_PATH/tests/generated"
 fi
